@@ -1,0 +1,410 @@
+.app-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 12px 0;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-h);
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.screen {
+  --correct: light-dark(#15803d, #4ade80);
+  --correct-bg: light-dark(rgba(21, 128, 61, 0.12), rgba(74, 222, 128, 0.15));
+  --wrong: light-dark(#b91c1c, #f87171);
+  --wrong-bg: light-dark(rgba(185, 28, 28, 0.1), rgba(248, 113, 113, 0.15));
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex-grow: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.screen-center {
+  justify-content: center;
+}
+
+.screen-title {
+  outline: none;
+}
+
+.screen button {
+  font: inherit;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.screen .button-primary:disabled,
+.screen .button-secondary:disabled {
+  opacity: 0.5;
+}
+
+.button-primary,
+.button-secondary {
+  padding: 12px 28px;
+  border: 1px solid var(--accent-border);
+  color: var(--text-h);
+  background: transparent;
+}
+
+.button-primary {
+  background: var(--accent-bg);
+
+  &:hover:enabled {
+    border-color: var(--accent);
+  }
+}
+
+.quiz-progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.question-text {
+  margin: 12px 0;
+  outline: none;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice {
+  padding: 16px;
+  border: 2px solid var(--border);
+  color: var(--text-h);
+  background: var(--bg);
+
+  &:hover:enabled {
+    border-color: var(--accent-border);
+  }
+}
+
+.choice-correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+}
+
+.choice-wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+}
+
+.text-correct {
+  color: var(--correct);
+}
+
+.text-wrong {
+  color: var(--wrong);
+}
+
+.feedback {
+  display: grid;
+  gap: 8px;
+}
+
+.score strong {
+  font-size: 40px;
+  color: var(--text-h);
+}
+
+.result-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  li {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+}
+
+.result-question {
+  color: var(--text-h);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.edit-title {
+  margin: 0;
+  outline: none;
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+
+  button {
+    padding: 6px 16px;
+  }
+}
+
+.result-list p {
+  overflow-wrap: anywhere;
+}
+
+.question-form {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  text-align: left;
+
+  fieldset {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+  }
+
+  textarea,
+  input[type='text'] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input[type='radio'] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.choice-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  input[type='text'] {
+    min-width: 0;
+  }
+
+  button {
+    flex: none;
+    padding: 8px 12px;
+  }
+}
+
+.quiz-menu {
+  margin-top: auto;
+  padding-top: 20px;
+
+  button {
+    padding: 8px 20px;
+  }
+}
+
+.confirm-dialog {
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100% - 32px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-h);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+}
+
+.question-form .type-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.range-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.numeric-answer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    font: inherit;
+    text-align: center;
+    border-radius: 8px;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 1;
+    }
+  }
+}
+
+.mode-selector {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 20px 16px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:has(:disabled) {
+      opacity: 0.6;
+    }
+  }
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+}
+
+.record-panel {
+  display: grid;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+
+  > button {
+    justify-self: end;
+    padding: 6px 16px;
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+}
+
+/* 1行に収まらない幅では、dd がまとまりごと次の行へ折り返して右端に残る */
+.record-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+
+  dt {
+    text-align: left;
+  }
+
+  dd {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 0 auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  strong {
+    font-size: 1.25em;
+    color: var(--text-h);
+  }
+}
